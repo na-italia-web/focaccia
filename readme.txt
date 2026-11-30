@@ -4,7 +4,7 @@ Tags: bmlt, meetings, narcotics anonymous, meeting list, twelve step
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.1.3
+Stable tag: 0.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ Shortcode: `[focaccia]`. Attributes, all optional:
 3. Put `[focaccia]` on a page.
 
 == Changelog ==
+
+= 0.1.4 =
+* Meeting details: the venue's own hints (e.g. "second floor") and the meeting notes get two different icons, a door and a speech bubble, so they no longer look like a duplicate.
 
 = 0.1.3 =
 * Works the same whether the server holds county names or county codes: searching a county name still finds the meetings in its towns, and suggestions show the name.

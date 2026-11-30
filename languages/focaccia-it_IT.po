@@ -160,6 +160,9 @@ msgid "Location"
 msgstr "Luogo"
 
 #: focaccia.php:159
+msgid "Finding the room"
+msgstr "Come trovare la stanza"
+
 msgid "Notes"
 msgstr "Note"
 

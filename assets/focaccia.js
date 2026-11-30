@@ -325,13 +325,13 @@
 				var addr = [m.location_street, [m.location_postal_code_1, m.location_municipality, county].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 				if (addr) row('pin', T.dAddress, esc(addr));
 				if (m.location_text) row('home', T.dPlace, esc(m.location_text));
-				if (m.location_info) row('info', T.dNotes, esc(m.location_info));
+				if (m.location_info) row('door', T.dRoom, esc(m.location_info));
 			}
 			if ((m.isOnline || m.isHybrid) && /^https?:\/\//i.test(m.virtual_meeting_link || '')) {
 				row('vid', T.dOnline, '<a href="' + esc(m.virtual_meeting_link) + '" target="_blank" rel="noopener">' + esc(m.virtual_meeting_link.replace(/^https?:\/\//i, '')) + '</a>' +
 					(m.virtual_meeting_additional_info ? ' · ' + esc(m.virtual_meeting_additional_info) : ''));
 			}
-			if (m.comments) row('info', T.dNotes, esc(m.comments));
+			if (m.comments) row('note', T.dNotes, esc(m.comments));
 			if (m.contact_email_1) row('mail', T.dContact, '<a href="mailto:' + esc(m.contact_email_1) + '">' + esc(m.contact_email_1) + '</a>');
 			if (m.service_body_name) row('ppl', T.dArea, esc(m.service_body_name));
 			if (S.reportUrl) row('edit', T.report, '<a href="' + esc(S.reportUrl) + '" target="_blank" rel="noopener">' + esc(T.report) + '</a>', 'sep');

@@ -3,7 +3,7 @@
  * Plugin Name:       Focaccia
  * Plugin URI:        https://github.com/na-italia-web/focaccia
  * Description:       Mobile-first meeting list for BMLT servers: cards, one search box with suggestions, a "Now" view. Shortcode [focaccia].
- * Version:           0.1.3
+ * Version:           0.1.4
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            NA Italia – Web subcommittee
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FOCACCIA_VERSION', '0.1.3' );
+define( 'FOCACCIA_VERSION', '0.1.4' );
 define( 'FOCACCIA_FILE', __FILE__ );
 define( 'FOCACCIA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FOCACCIA_URL', plugin_dir_url( __FILE__ ) );
@@ -156,6 +156,8 @@ function focaccia_strings() {
 		'open'          => __( 'Open', 'focaccia' ),
 		'dAddress'      => __( 'Address', 'focaccia' ),
 		'dPlace'        => __( 'Location', 'focaccia' ),
+		/* translators: screen-reader label of the venue's own hints, e.g. "second floor" */
+		'dRoom'         => __( 'Finding the room', 'focaccia' ),
 		'dNotes'        => __( 'Notes', 'focaccia' ),
 		'dOnline'       => __( 'Link', 'focaccia' ),
 		'dContact'      => __( 'Contact', 'focaccia' ),

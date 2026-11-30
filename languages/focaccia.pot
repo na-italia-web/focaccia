@@ -168,6 +168,10 @@ msgid "Location"
 msgstr ""
 
 #: focaccia.php:159
+#. translators: screen-reader label of the venue's own hints, e.g. "second floor"
+msgid "Finding the room"
+msgstr ""
+
 msgid "Notes"
 msgstr ""
 
