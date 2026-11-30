@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prototipo lista riunioni</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#fff; --ink:#1b2430; --muted:#5d6b7c; --line:#e2e7ee;
+  --brand:#1f6fb5; --brand-ink:#fff; --brand-soft:#e7f0f9;
+  --ok:#1e7a46; --ok-soft:#e5f4ea; --warn:#9a5b00; --warn-soft:#fdf1df;
+  --live:#c8283c; --radius:14px; --shadow:0 1px 2px rgba(20,30,50,.06),0 2px 8px rgba(20,30,50,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11161d; --card:#1a212b; --ink:#e8edf3; --muted:#9aa8b8; --line:#2a3441;
+    --brand:#5aa2e6; --brand-ink:#0d1520; --brand-soft:#1d2c3d;
+    --ok:#5ccf8a; --ok-soft:#173326; --warn:#f0b45a; --warn-soft:#3a2a12; --live:#ff6b7d;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+/* posto per la barra di scorrimento sempre riservato: se la lista si accorcia la barra sparisce e la colonna centrata si spostava */
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+h1{font-size:1.5rem;margin:20px 0 4px}
+.sub{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+
+/* barra fissa */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin:0 -16px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line)}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+.row{display:flex;gap:8px;margin-top:8px;position:relative}
+.row input,.row select{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;padding:0 12px}
+.row input{width:100%}
+.row select{flex:0 0 auto;max-width:44%}
+.combo{flex:1;min-width:0}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:10;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(20,30,50,.15);max-height:320px;overflow-y:auto;margin:0;padding:4px;list-style:none}
+.sugg[hidden]{display:none}
+.sugg li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;cursor:pointer;min-height:44px}
+.sugg li[aria-selected="true"],.sugg li:hover{background:var(--brand-soft)}
+.sugg li b{font-weight:600}
+.sugg li small{display:block;color:var(--muted);font-size:.8rem}
+.sugg .kind{flex:0 0 auto;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--bg);color:var(--muted);min-width:64px;text-align:center}
+.sugg .kind.k-area,.sugg .kind.k-region{background:var(--brand);color:var(--brand-ink)}
+.sugg .kind.k-fmt{background:var(--warn-soft);color:var(--warn)}
+.sugg .more{color:var(--muted);font-size:.8rem;cursor:default;min-height:0}
+.sugg .more:hover{background:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.9rem;font-weight:600}
+.chip.k-area,.chip.k-region{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.chip.k-fmt{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.chip small{font-weight:400;opacity:.75;margin-left:2px}
+.chip button{border:0;background:transparent;color:inherit;font:inherit;font-size:1.1rem;line-height:1;width:28px;height:28px;border-radius:50%;cursor:pointer}
+.chip button:hover{background:rgba(0,0,0,.08)}
+.chips .clear{border:0;background:none;color:var(--brand);font:inherit;font-size:.85rem;cursor:pointer;padding:4px 6px}
+.tag.onl{background:#efe7fb;color:#5b2ea6;font-weight:600}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tag.onl{background:#2c2240;color:#c9b2f5} }
+.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:0 0 auto;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.days button small{font-weight:400;color:var(--muted);margin-left:4px}
+.days button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.days button[aria-pressed="true"] small{color:inherit;opacity:.75}
+
+.count{color:var(--muted);font-size:.9rem;margin:12px 2px 6px}
+.group{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 2px 8px;font-weight:700}
+
+/* scheda */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
+.main{display:grid;grid-template-columns:64px 1fr;gap:4px 12px;padding:14px 14px 12px;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.time{grid-row:span 3;font-variant-numeric:tabular-nums}
+.time b{display:block;font-size:1.25rem;line-height:1.1}
+.time span{font-size:.85rem;color:var(--muted)}
+.name{font-weight:700;font-size:1.05rem;line-height:1.25}
+.where{color:var(--muted);font-size:.93rem}
+.where.onl{color:#5b2ea6;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.tag{font-size:.78rem;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--ink);white-space:nowrap}
+.tag.closed{background:var(--warn-soft);color:var(--warn);font-weight:600}
+.tag.open{background:var(--ok-soft);color:var(--ok);font-weight:600}
+.tag.when{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.tag.live{background:var(--live);color:#fff;font-weight:700}
+.actions{display:flex;gap:8px;padding:0 14px 14px 90px;flex-wrap:wrap;margin-top:-2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;font-weight:600;text-decoration:none;font-size:.9rem;border:1.5px solid var(--brand)}
+.btn::before{content:'';width:16px;height:16px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.btn.dir{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E")}
+.btn.vid{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z'/%3E%3C/svg%3E")}
+.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{background:transparent;color:var(--brand)}
+.ico{display:inline-block;flex:0 0 18px;width:18px;height:18px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.details{display:none;border-top:1px solid var(--line);padding:10px 14px 12px 90px;font-size:.93rem}
+.card.open .details{display:block}
+.details ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.details li{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.details li .ico{margin-top:1px;color:var(--muted)}
+.details li.sep{border-top:1px dashed var(--line);padding-top:8px;margin-top:2px}
+.details a{color:var(--brand)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.main{grid-template-columns:64px 1fr 28px}
+.main .where,.main .tags{grid-column:2 / 4}
+.morebtn{grid-column:3;grid-row:1;justify-self:end;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--muted)}
+.main:hover .morebtn{color:var(--brand)}
+.morebtn .ico{transition:transform .15s}
+.card.open .morebtn .ico{transform:rotate(180deg)}
+.i-pin{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E")}
+.i-home{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z'/%3E%3C/svg%3E")}
+.i-info{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z'/%3E%3C/svg%3E")}
+.i-vid{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z'/%3E%3C/svg%3E")}
+.i-tag{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.4 11.6l-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .55.22 1.05.59 1.42l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.82zM6.5 8a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z'/%3E%3C/svg%3E")}
+.i-mail{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z'/%3E%3C/svg%3E")}
+.i-ppl{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0c-.3 0-.6 0-1 .1 1.2.8 2 1.9 2 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z'/%3E%3C/svg%3E")}
+.i-edit{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E")}
+.i-chev{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.4 8.6L12 13.2l4.6-4.6L18 10l-6 6-6-6z'/%3E%3C/svg%3E")}
+.group .gn{font-weight:600;color:var(--muted);opacity:.7;margin-left:4px}
+.more-days{margin:14px 2px 0;padding:12px 14px;border-radius:var(--radius);background:var(--brand-soft);font-size:.93rem}
+.more-days button{border:0;background:none;color:var(--brand);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 0}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:24px;text-align:center;color:var(--muted)}
+.foot{color:var(--muted);font-size:.85rem;margin-top:24px}
+.foot a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+
+@media (max-width:420px){
+  .main{grid-template-columns:54px 1fr 28px;gap:3px 10px;padding:12px}
+  .actions{padding:0 12px 12px 76px}
+  .details{padding:12px 12px 14px 12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="t-title"></h1>
+  <p class="sub" id="t-sub"></p>
+
+  <div class="bar">
+    <div class="seg" role="group" id="venue"></div>
+    <div class="row">
+      <div class="combo">
+        <input id="q" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg">
+        <ul class="sugg" id="sugg" role="listbox" hidden></ul>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="days" role="group" id="days"></div>
+  </div>
+
+  <div id="list" aria-live="polite"></div>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<script>
+/* Testi visibili: in WordPress arriverebbero da wp_localize_script (regola i18n di CLAUDE.md). */
+const T = {
+  title: 'Trova una riunione',
+  sub: 'Riunioni di NA in Italia, in presenza e online',
+  inPerson: 'In presenza', online: 'Online', all: 'Tutte',
+  search: 'Città, regione, gruppo, formato…',
+  kArea: 'Area', kRegion: 'Regione', kCity: 'Città', kGroup: 'Gruppo', kFmt: 'Formato',
+  nMeet1: '1 riunione', nMeetN: '{n} riunioni', moreHits: 'e altri {n}: scrivi di più',
+  noHits: 'Nessun risultato', removeChip: 'Togli {x}', clearAll: 'Togli tutti',
+  onlineTag: 'Online',
+  allRegions: 'Tutta Italia',
+  now: 'Adesso', week: 'Settimana', today: 'oggi',
+  moreDays1: 'Un’altra riunione con questi filtri in altri giorni.', moreDaysN: 'Altre {n} riunioni con questi filtri in altri giorni.', seeWeek: 'Vedi la settimana',
+  days: ['', 'Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'],
+  daysShort: ['', 'Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'],
+  groupToday: 'Oggi', groupTomorrow: 'Domani',
+  count1: 'riunione', countN: 'riunioni',
+  empty: 'Nessuna riunione con questi filtri.',
+  live: 'in corso', inMin: 'tra {n} min', inH: 'tra {h} h {m} min',
+  directions: 'Indicazioni', join: 'Collegati', details: 'Dettagli', close: 'Chiudi',
+  hybrid: 'Ibrida', onlineWhere: 'Online',
+  dAddress: 'Indirizzo', dPlace: 'Luogo', dNotes: 'Note', dFormats: 'Formati', dOnline: 'Collegamento',
+  dContact: 'Contatto', dArea: 'Struttura di servizio',
+  report: 'Segnala un aggiornamento',
+  source: 'Dati: BMLT di na-italia.info', live_data: 'dati in tempo reale', snapshot: 'copia del {d}',
+};
+const REPORT_URL = 'https://na-italia.org/aggiornare-aggiungere-eliminare-riunione/';
+const LIVE_URL = 'https://na-italia.info/main_server/client_interface/jsonp/?switcher=GetSearchResults&services[]=1&recursive=1&callback=naRiunioniLive';
+
+/* Copia dei dati (si usa se il collegamento al BMLT non risponde) */
+const SNAPSHOT_DATE = '/*SNAPDATE*/';
+const SNAPSHOT = /*DATA*/[];
+const FORMATS = /*FORMATS*/{};
+
+/* Formati: come si mostrano nella scheda */
+const TAG_CLOSED = ['C'], TAG_OPEN = ['A'];
+const TAG_HIDE = ['IT', 'V', 'Ibr.'];          // già detti da altro (lingua di default, online, ibrida)
+const TAG_FIRST = ['D', 'G', 'LGBTQ+', 'AR', 'ENG', 'BL', 'AD', 'NC', 'Est.'];
+
+let MEETINGS = [], usingLive = false;
+const state = { venue: 'all', day: 'now', q: '', region: '', picks: [] };
+const MIN_CHARS = 3;
+
+function norm(s){ return (s||'').toString().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+function esc(s){ return (s||'').toString().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function hm(t){ return t.slice(0,5); }
+function mins(t){ const [h,m]=t.split(':').map(Number); return h*60+m; }
+function fmt(n){ return (n<10?'0':'')+n; }
+function endTime(m){ const e=(mins(m.start_time)+mins(m.duration_time||'01:30'))%1440; return fmt(Math.floor(e/60))+':'+fmt(e%60); }
+
+function prep(raw){
+  return raw.map(m => {
+    const f = (m.formats||'').split(',').filter(Boolean);
+    const vt = String(m.venue_type);
+    return Object.assign({}, m, {
+      f, vt,
+      wd: Number(m.weekday_tinyint),
+      start: mins(m.start_time),
+      end: mins(m.start_time) + mins(m.duration_time||'01:30'),
+      isOnline: vt === '2', isHybrid: vt === '3', isInPerson: vt === '1' || vt === '3',
+      hay: norm([m.meeting_name, m.location_municipality, m.location_sub_province, m.location_province, m.location_text, m.location_neighborhood, m.service_body_name].concat(f.map(x => FORMATS[x] || '')).join(' ')),
+    });
+  });
+}
+
+/* Giorno BMLT: 1 = domenica */
+function todayWd(d){ return d.getDay()+1; }
+
+/* Tipo di riunione e regione (la regione vale solo per le riunioni in presenza: le online in «Tutte» restano) */
+function venueRegionOk(m){
+  if (state.venue === 'inperson' && !m.isInPerson) return false;
+  if (state.venue === 'online' && !(m.isOnline || m.isHybrid)) return false;
+  if (state.region && state.venue !== 'online' && !m.isOnline && m.location_province !== state.region) return false;
+  return true;
+}
+/* Una scelta (chip) e la riunione: k = area | city | group | fmt */
+function pickOk(p, m){
+  if (p.k === 'area') return m.service_body_name === p.v;
+  if (p.k === 'region') return m.location_province === p.v;
+  if (p.k === 'city') return m.location_municipality === p.v;
+  if (p.k === 'group') return m.meeting_name === p.v;
+  if (p.k === 'fmt') return m.f.includes(p.v);
+  return true;
+}
+/* Luoghi (aree, città, gruppi): basta che ne valga uno. Formati: devono valere tutti. */
+function picksOk(m){
+  const places = state.picks.filter(p => p.k !== 'fmt'), fmts = state.picks.filter(p => p.k === 'fmt');
+  if (places.length && !places.some(p => pickOk(p, m))) return false;
+  if (fmts.length && !fmts.every(p => pickOk(p, m))) return false;
+  return true;
+}
+function filtered(){
+  const q = norm(state.q).trim();
+  return MEETINGS.filter(m => {
+    if (!venueRegionOk(m) || !picksOk(m)) return false;
+    if (q && !m.hay.includes(q)) return false;   // testo scritto e non ancora scelto: filtra lo stesso
+    return true;
+  });
+}
+
+/* ---------- Suggerimenti (come l'appartenenza del NACC: aree prima, poi città, gruppi, formati) ---------- */
+let INDEX = [];   // {k, v, label, sub, n, nv}
+function buildIndex(){
+  const pool = MEETINGS.filter(venueRegionOk);
+  const add = (map, k, v, sub) => { if (!v) return; const key = k + '|' + v; const e = map.get(key) || { k, v, label: v, sub, n: 0, nv: norm(v) }; e.n++; map.set(key, e); };
+  const map = new Map();
+  pool.forEach(m => {
+    add(map, 'area', m.service_body_name, '');
+    if (!m.isOnline) add(map, 'region', m.location_province, '');
+    if (!m.isOnline) add(map, 'city', m.location_municipality, m.location_sub_province && m.location_sub_province !== m.location_municipality ? m.location_sub_province : (m.location_province || ''));
+    add(map, 'group', m.meeting_name, m.isOnline ? T.onlineTag : (m.location_municipality || ''));
+    m.f.forEach(f => { if (FORMATS[f] && !TAG_HIDE.includes(f)) { const key = 'fmt|' + f; const e = map.get(key) || { k: 'fmt', v: f, label: FORMATS[f], sub: '', n: 0, nv: norm(FORMATS[f] + ' ' + f) }; e.n++; map.set(key, e); } });
+  });
+  INDEX = [...map.values()];
+}
+const KIND_ORDER = { region: 0, area: 1, city: 2, group: 3, fmt: 4 };
+let suggItems = [], suggActive = -1;
+function suggest(){
+  const ul = document.getElementById('sugg'), input = document.getElementById('q');
+  const q = norm(state.q).trim();
+  if (q.length < MIN_CHARS){ closeSugg(); return; }
+  const chosen = new Set(state.picks.map(p => p.k + '|' + p.v));
+  const scored = [];
+  INDEX.forEach(e => {
+    if (chosen.has(e.k + '|' + e.v)) return;
+    let s = -1;
+    if (e.nv.startsWith(q)) s = 0;
+    else if (e.nv.split(/[\s'’\-]+/).some(w => w.startsWith(q))) s = 1;
+    else if (e.nv.includes(q)) s = 2;
+    if (s >= 0) scored.push([s, e]);
+  });
+  scored.sort((a, b) => a[0] - b[0] || KIND_ORDER[a[1].k] - KIND_ORDER[b[1].k] || b[1].n - a[1].n || a[1].label.localeCompare(b[1].label, 'it'));
+  suggItems = scored.slice(0, 10).map(x => x[1]);
+  suggActive = suggItems.length ? 0 : -1;
+  const kindTxt = { area: T.kArea, region: T.kRegion, city: T.kCity, group: T.kGroup, fmt: T.kFmt };
+  let html = suggItems.map((e, i) => `<li role="option" id="s${i}" data-i="${i}" aria-selected="${i === suggActive}">
+      <span class="kind k-${e.k}">${esc(kindTxt[e.k])}</span>
+      <span><b>${esc(e.label)}</b><small>${esc([e.sub, e.n === 1 ? T.nMeet1 : T.nMeetN.replace('{n}', e.n)].filter(Boolean).join(' · '))}</small></span></li>`).join('');
+  if (!suggItems.length) html = `<li class="more">${esc(T.noHits)}</li>`;
+  else if (scored.length > 10) html += `<li class="more">${esc(T.moreHits.replace('{n}', scored.length - 10))}</li>`;
+  ul.innerHTML = html; ul.hidden = false; input.setAttribute('aria-expanded', 'true');
+  input.setAttribute('aria-activedescendant', suggActive >= 0 ? 's' + suggActive : '');
+  ul.querySelectorAll('li[data-i]').forEach(li => li.addEventListener('mousedown', ev => { ev.preventDefault(); pick(suggItems[Number(li.dataset.i)]); }));
+}
+function moveSugg(d){
+  if (!suggItems.length) return;
+  suggActive = (suggActive + d + suggItems.length) % suggItems.length;
+  document.querySelectorAll('#sugg li[data-i]').forEach(li => li.setAttribute('aria-selected', Number(li.dataset.i) === suggActive));
+  document.getElementById('q').setAttribute('aria-activedescendant', 's' + suggActive);
+  document.getElementById('s' + suggActive)?.scrollIntoView({ block: 'nearest' });
+}
+function closeSugg(){
+  const ul = document.getElementById('sugg'); ul.hidden = true; ul.innerHTML = ''; suggItems = []; suggActive = -1;
+  const input = document.getElementById('q'); input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant');
+}
+function pick(e){
+  if (!e) return;
+  state.picks.push({ k: e.k, v: e.v, label: e.label });
+  const input = document.getElementById('q'); input.value = ''; state.q = '';
+  closeSugg(); renderChips(); render(); input.focus();
+}
+function unpick(i){ state.picks.splice(i, 1); renderChips(); render(); }
+function renderChips(){
+  const box = document.getElementById('chips');
+  const kindTxt = { area: T.kArea, region: T.kRegion, city: T.kCity, group: T.kGroup, fmt: T.kFmt };
+  box.innerHTML = state.picks.map((p, i) => `<span class="chip k-${p.k}">${esc(p.label)}<small>${esc(kindTxt[p.k].toLowerCase())}</small><button type="button" data-i="${i}" aria-label="${esc(T.removeChip.replace('{x}', p.label))}">×</button></span>`).join('')
+    + (state.picks.length > 1 ? `<button type="button" class="clear">${esc(T.clearAll)}</button>` : '');
+  box.querySelectorAll('.chip button').forEach(b => b.onclick = () => unpick(Number(b.dataset.i)));
+  const c = box.querySelector('.clear'); if (c) c.onclick = () => { state.picks = []; renderChips(); render(); };
+}
+
+function render(){
+  const now = new Date(), wd = todayWd(now), nowMin = now.getHours()*60+now.getMinutes();
+  const base = filtered();
+  const list = document.getElementById('list');
+  const byTime = (a,b) => a.start-b.start || a.meeting_name.localeCompare(b.meeting_name, 'it');
+  let html = '', total = 0, shownDays = [];
+
+  if (state.day === 'now'){
+    const tomorrow = wd % 7 + 1;
+    const today = base.filter(m => m.wd === wd && m.end > nowMin).sort(byTime);
+    const tom = base.filter(m => m.wd === tomorrow).sort(byTime);
+    total = today.length + tom.length; shownDays = [wd, tomorrow];
+    if (today.length) html += `<div class="group">${esc(T.groupToday)} · ${esc(T.days[wd].toLowerCase())}</div>` + today.map(m => card(m, nowMin)).join('');
+    if (tom.length) html += `<div class="group">${esc(T.groupTomorrow)} · ${esc(T.days[tomorrow].toLowerCase())}</div>` + tom.map(m => card(m)).join('');
+  } else if (state.day === 'week'){
+    /* tutta la settimana, a partire da oggi, divisa per giorno */
+    for (let i = 0; i < 7; i++){
+      const d = (wd - 1 + i) % 7 + 1;
+      const rows = base.filter(m => m.wd === d).sort(byTime);
+      if (!rows.length) continue;
+      total += rows.length;
+      const label = i === 0 ? `${T.groupToday} · ${T.days[d].toLowerCase()}` : i === 1 ? `${T.groupTomorrow} · ${T.days[d].toLowerCase()}` : T.days[d];
+      html += `<div class="group">${esc(label)} <span class="gn">${rows.length}</span></div>` + rows.map(m => card(m, i === 0 ? nowMin : null)).join('');
+    }
+    shownDays = [1,2,3,4,5,6,7];
+  } else {
+    const d = Number(state.day);
+    const rows = base.filter(m => m.wd === d).sort(byTime);
+    total = rows.length; shownDays = [d];
+    html = rows.map(m => card(m, d === wd ? nowMin : null)).join('');
+  }
+
+  /* «altre N in altri giorni»: solo se si sta cercando qualcosa, altrimenti sarebbe sempre «altre 240» */
+  let more = '';
+  const searching = state.picks.length || norm(state.q).trim();
+  if (searching && state.day !== 'week'){
+    const others = base.filter(m => !shownDays.includes(m.wd)).length;
+    if (others) more = `<div class="more-days">${esc((others === 1 ? T.moreDays1 : T.moreDaysN).replace('{n}', others))} <button type="button" onclick="goWeek()">${esc(T.seeWeek)}</button></div>`;
+  }
+  const countTxt = `<div class="count">${total} ${esc(total===1?T.count1:T.countN)}</div>`;
+  list.innerHTML = total ? countTxt + html + more : `<div class="empty">${esc(T.empty)}</div>` + more;
+}
+function goWeek(){ state.day = 'week'; sync(); document.querySelector('#days button[data-k="week"]')?.scrollIntoView({ block: 'nearest', inline: 'center' }); window.scrollTo({ top: 0 }); }
+
+function card(m, nowMin){
+  /* nella scheda chiusa solo «in corso»: formati, tipo e il resto stanno nei dettagli */
+  const when = (nowMin != null && m.start <= nowMin && m.end > nowMin) ? `<span class="tag live">${esc(T.live)}</span>` : '';
+  /* etichette: tutti i formati qui, non più ripetuti nei dettagli */
+  const tags = [];
+  if (m.isHybrid) tags.push(`<span class="tag onl">${esc(T.hybrid)}</span>`);
+  if (m.f.some(x => TAG_CLOSED.includes(x))) tags.push(`<span class="tag closed">${esc(FORMATS.C||'Chiusa')}</span>`);
+  if (m.f.some(x => TAG_OPEN.includes(x))) tags.push(`<span class="tag open">${esc(FORMATS.A||'Aperta')}</span>`);
+  const rest = m.f.filter(x => !TAG_CLOSED.includes(x) && !TAG_OPEN.includes(x) && !TAG_HIDE.includes(x) && FORMATS[x]);
+  rest.sort((a,b) => (TAG_FIRST.includes(b)?1:0) - (TAG_FIRST.includes(a)?1:0));
+  rest.forEach(x => tags.push(`<span class="tag">${esc(FORMATS[x])}</span>`));
+
+  const where = m.isOnline
+    ? esc(T.onlineWhere)
+    : esc([m.location_municipality ? m.location_municipality + (provLabel(m) ? ` (${provLabel(m)})` : '') : '', m.location_province].filter(Boolean).join(' · ') || m.location_text || '');
+
+  const acts = [];
+  if (m.isInPerson && m.latitude && m.longitude){
+    const dest = encodeURIComponent(m.latitude + ',' + m.longitude);
+    acts.push(`<a class="btn dir ghost" href="https://www.google.com/maps/dir/?api=1&destination=${dest}" target="_blank" rel="noopener">${esc(T.directions)}</a>`);
+  }
+  if ((m.isOnline || m.isHybrid) && m.virtual_meeting_link){
+    acts.push(`<a class="btn vid ${m.isHybrid?'ghost':'primary'}" href="${esc(m.virtual_meeting_link)}" target="_blank" rel="noopener">${esc(T.join)}</a>`);
+  }
+
+  const id = 'd' + m.id_bigint;
+  return `<article class="card" id="m${esc(m.id_bigint)}">
+    <button class="main" aria-expanded="false" aria-controls="${id}" onclick="toggle(this)">
+      <div class="time"><b>${hm(m.start_time)}</b><span>${endTime(m)}</span></div>
+      <div class="name">${esc(m.meeting_name)}</div>
+      <span class="morebtn" aria-hidden="true"><span class="ico i-chev"></span></span><span class="sr">${esc(T.details)}</span>
+      <div class="where${m.isOnline ? ' onl' : ''}">${where}</div>
+      ${(when || tags.length) ? `<div class="tags">${when}${tags.join('')}</div>` : ''}
+    </button>
+    ${acts.length ? `<div class="actions">${acts.join('')}</div>` : ''}
+    <div class="details" id="${id}">${details(m)}</div>
+  </article>`;
+}
+
+/* Sigle delle province. Nel BMLT la provincia è scritta per esteso; se il valore non è una provincia (es. un comune), niente sigla. */
+const PROV = {agrigento:'AG','gallura nord est sardegna':'OT',alessandria:'AL',ancona:'AN',aosta:'AO',arezzo:'AR','ascoli piceno':'AP',asti:'AT',avellino:'AV',bari:'BA','barletta andria trani':'BT',belluno:'BL',benevento:'BN',bergamo:'BG',biella:'BI',bologna:'BO',bolzano:'BZ',brescia:'BS',brindisi:'BR',cagliari:'CA',caltanissetta:'CL',campobasso:'CB',caserta:'CE',catania:'CT',catanzaro:'CZ',chieti:'CH',como:'CO',cosenza:'CS',cremona:'CR',crotone:'KR',cuneo:'CN',enna:'EN',fermo:'FM',ferrara:'FE',firenze:'FI',foggia:'FG','forli cesena':'FC',frosinone:'FR',genova:'GE',gorizia:'GO',grosseto:'GR',imperia:'IM',isernia:'IS',"l aquila":'AQ','la spezia':'SP',latina:'LT',lecce:'LE',lecco:'LC',livorno:'LI',lodi:'LO',lucca:'LU',macerata:'MC',mantova:'MN','massa carrara':'MS',matera:'MT',messina:'ME',milano:'MI',modena:'MO','monza e brianza':'MB',napoli:'NA',novara:'NO',nuoro:'NU',oristano:'OR',padova:'PD',palermo:'PA',parma:'PR',pavia:'PV',perugia:'PG','pesaro e urbino':'PU',pescara:'PE',piacenza:'PC',pisa:'PI',pistoia:'PT',pordenone:'PN',potenza:'PZ',prato:'PO',ragusa:'RG',ravenna:'RA','reggio calabria':'RC','reggio emilia':'RE',rieti:'RI',rimini:'RN',roma:'RM',rovigo:'RO',salerno:'SA',sassari:'SS',savona:'SV',siena:'SI',siracusa:'SR',sondrio:'SO','sud sardegna':'SU',taranto:'TA',teramo:'TE',terni:'TR',torino:'TO',trapani:'TP',trento:'TN',treviso:'TV',trieste:'TS',udine:'UD',varese:'VA',venezia:'VE','verbano cusio ossola':'VB',vercelli:'VC',verona:'VR','vibo valentia':'VV',vicenza:'VI',viterbo:'VT'};
+const SIGLE = new Set(Object.values(PROV));
+function provSigla(p){
+  if (!p) return '';
+  const t = p.trim();
+  if (/^[A-Z]{2}$/.test(t) && SIGLE.has(t)) return t;          // già una sigla (es. «RM»)
+  return PROV[norm(t).replace(/['’\-]/g, ' ').replace(/\s+/g, ' ')] || '';
+}
+
+/* Capoluoghi: niente sigla («Brescia», non «Brescia (BS)»). Oltre al nome uguale alla provincia, i capoluoghi delle province con nome doppio. */
+const CAPO = {pesaro:'PU',urbino:'PU',forli:'FC',cesena:'FC',monza:'MB',barletta:'BT',andria:'BT',trani:'BT',massa:'MS',carrara:'MS',verbania:'VB',carbonia:'SU',olbia:'OT','tempio pausania':'OT'};
+function provLabel(m){
+  const sg = provSigla(m.location_sub_province);
+  if (!sg) return '';
+  const c = norm(m.location_municipality).replace(/['’\-]/g, ' ').replace(/\s+/g, ' ').trim();
+  return (PROV[c] === sg || CAPO[c] === sg) ? '' : sg;
+}
+
+function platform(url){
+  const u = (url || '').toLowerCase();
+  if (u.includes('zoom.')) return 'Zoom';
+  if (u.includes('meet.google')) return 'Google Meet';
+  if (u.includes('teams.')) return 'Microsoft Teams';
+  if (u.includes('jit.si')) return 'Jitsi';
+  if (u.includes('skype')) return 'Skype';
+  return '';
+}
+
+function details(m){
+  /* righe con icona, senza intestazioni; l'etichetta resta per i lettori di schermo */
+  const rows = [];
+  const row = (ico, label, html, cls) => rows.push(`<li${cls ? ` class="${cls}"` : ''}><span class="ico i-${ico}" aria-hidden="true"></span><span><span class="sr">${esc(label)}: </span>${html}</span></li>`);
+  if (m.isInPerson){
+    const addr = [m.location_street, [m.location_postal_code_1, m.location_municipality].filter(Boolean).join(' '), m.location_sub_province && m.location_sub_province !== m.location_municipality ? `(${m.location_sub_province})` : ''].filter(Boolean).join(', ');
+    if (addr) row('pin', T.dAddress, esc(addr));
+    if (m.location_text) row('home', T.dPlace, esc(m.location_text));
+    if (m.location_info) row('info', T.dNotes, esc(m.location_info));
+  }
+  if ((m.isOnline || m.isHybrid) && m.virtual_meeting_link){
+    row('vid', T.dOnline, `<a href="${esc(m.virtual_meeting_link)}" target="_blank" rel="noopener">${esc(m.virtual_meeting_link.replace(/^https?:\/\//,''))}</a>` + (m.virtual_meeting_additional_info ? ` · ${esc(m.virtual_meeting_additional_info)}` : ''));
+  }
+  if (m.comments) row('info', T.dNotes, esc(m.comments));
+  const fl = m.f.filter(x => FORMATS[x] && x !== 'IT' && !(x === 'V' && m.isOnline) && !(x === 'Ibr.' && m.isHybrid)).map(x => esc(FORMATS[x]));
+  if (m.contact_email_1) row('mail', T.dContact, `<a href="mailto:${esc(m.contact_email_1)}">${esc(m.contact_email_1)}</a>`);
+  if (m.service_body_name) row('ppl', T.dArea, esc(m.service_body_name));
+  row('edit', T.report, `<a href="${REPORT_URL}" target="_blank" rel="noopener">${esc(T.report)}</a>`, 'sep');
+  return '<ul>' + rows.join('') + '</ul>';
+}
+
+function toggle(btn){
+  const c = btn.closest('.card'); const open = !c.classList.contains('open');
+  c.classList.toggle('open', open); c.querySelectorAll('[aria-expanded]').forEach(b => b.setAttribute('aria-expanded', open));
+}
+
+function buildControls(){
+  document.getElementById('t-title').textContent = T.title;
+  document.getElementById('t-sub').textContent = T.sub;
+  const v = document.getElementById('venue');
+  [['all',T.all],['inperson',T.inPerson],['online',T.online]].forEach(([k,l]) => {
+    const b = document.createElement('button'); b.type='button'; b.textContent=l; b.dataset.k=k;
+    b.onclick = () => { state.venue=k; sync(); }; v.appendChild(b);
+  });
+  const q = document.getElementById('q'); q.placeholder = T.search; q.setAttribute('aria-label', T.search);
+  q.oninput = () => { state.q = q.value; suggest(); render(); };
+  q.onfocus = () => suggest();
+  q.onblur = () => setTimeout(closeSugg, 150);
+  q.onkeydown = ev => {
+    const open = !document.getElementById('sugg').hidden;
+    if (ev.key === 'ArrowDown' && open){ ev.preventDefault(); moveSugg(1); }
+    else if (ev.key === 'ArrowUp' && open){ ev.preventDefault(); moveSugg(-1); }
+    else if (ev.key === 'Enter' && open && suggActive >= 0){ ev.preventDefault(); pick(suggItems[suggActive]); }
+    else if (ev.key === 'Escape'){ closeSugg(); }
+    else if (ev.key === 'Backspace' && !q.value && state.picks.length){ unpick(state.picks.length - 1); }
+  };
+  const d = document.getElementById('days'); const wd = todayWd(new Date());
+  const order = [['now',T.now],['week',T.week]].concat([2,3,4,5,6,7,1].map(n => [String(n), T.daysShort[n]]));
+  order.forEach(([k,l]) => {
+    const b = document.createElement('button'); b.type='button'; b.dataset.k=k;
+    b.innerHTML = esc(l) + (Number(k)===wd ? `<small>${esc(T.today)}</small>` : '');
+    b.onclick = () => { state.day=k; sync(); }; d.appendChild(b);
+  });
+}
+
+function sync(){
+  document.querySelectorAll('#venue button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k===state.venue));
+  document.querySelectorAll('#days button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k===state.day));
+  buildIndex(); render();
+}
+
+function footer(){
+  const src = usingLive ? T.live_data : T.snapshot.replace('{d}', SNAPSHOT_DATE);
+  document.getElementById('foot').innerHTML = `${esc(T.source)} – ${esc(src)}. <a href="${REPORT_URL}" target="_blank" rel="noopener">${esc(T.report)}</a>`;
+}
+
+function start(raw, live){
+  MEETINGS = prep(raw.filter(m => String(m.published) !== '0'));
+  usingLive = live; sync(); footer();
+}
+
+/* Prova i dati vivi (JSONP, come la pagina 22204); se non rispondono entro 4 s, usa la copia */
+let started = false;
+window.naRiunioniLive = data => { if (!started && Array.isArray(data) && data.length){ started = true; start(data, true); } };
+buildControls();
+const s = document.createElement('script'); s.src = LIVE_URL; s.onerror = () => { if(!started){ started = true; start(SNAPSHOT, false); } };
+document.head.appendChild(s);
+setTimeout(() => { if (!started){ started = true; start(SNAPSHOT, false); } }, 4000);
+</script>
+</body>
+</html>
