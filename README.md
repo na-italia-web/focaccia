@@ -1,6 +1,6 @@
 # Focaccia
 
-A mobile-first meeting list for [BMLT](https://bmlt.app) servers – work in progress, to become a WordPress plugin.
+A mobile-first meeting list for [BMLT](https://bmlt.app) servers, as a WordPress plugin.
 
 Made by the web subcommittee of NA Italia. The name keeps to the bread family of BMLT plugins (Bread, Crouton).
 
@@ -12,15 +12,19 @@ Made by the web subcommittee of NA Italia. The name keeps to the bread family of
 - Formats written out in full; Directions and Join buttons; in-person / online / hybrid at a glance.
 - Data read from the server's `GetSearchResults` via JSONP, no other dependencies.
 
+## Install
+
+WordPress plugin. Download the repository as a zip (or `git archive`), upload it in Plugins → Add New → Upload, activate, then set the BMLT server in Settings → Focaccia and put `[focaccia]` on a page. Attributes and settings are described in `readme.txt`.
+
+Strings are in English with an Italian translation (`languages/`). Settings start from country presets picked from the site language (for Italian: county codes, format keys); they are ordinary settings afterwards.
+
+The optional takeover of Crouton's `[bmlt_tabs]` (off by default) handles `service_body`, `service_body_parent`, `recursive`, `custom_query` and `root_server`, ignores attributes that only change Crouton's look, and hands any other `[bmlt_tabs]` back to Crouton.
+
 ## Status
 
-Prototype only: a single HTML page (`prototype/sorgente.html`). `prototype/build.py` fills it with a snapshot from a BMLT server, used as a fallback when the live request fails. Interface strings are still in Italian, collected in one object (`T`).
+0.1.0, first version. `prototype/` keeps the single-page prototype it came from (not part of the plugin).
 
-Next steps:
-
-- WordPress plugin with English base strings and an Italian translation;
-- settings for server, service bodies, province codes, report form URL, highlighted formats;
-- an optional, off by default, takeover of the `[bmlt_tabs]` shortcode, so a site can switch from Crouton and back without editing its pages.
+Not there yet: map, distance search, a snapshot used when the server does not answer.
 
 ## License
 

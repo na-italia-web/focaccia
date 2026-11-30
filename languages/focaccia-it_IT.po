@@ -1,0 +1,306 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Focaccia 0.1.0\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. translators: label of the in-person / online switch
+#: focaccia.php:112
+msgid "Type of meeting"
+msgstr "Tipo di riunione"
+
+#: focaccia.php:113
+msgid "Day"
+msgstr "Giorno"
+
+#: focaccia.php:114
+msgid "All"
+msgstr "Tutte"
+
+#: focaccia.php:115
+msgid "In person"
+msgstr "In presenza"
+
+#: focaccia.php:116 focaccia.php:152
+msgid "Online"
+msgstr "Online"
+
+#: focaccia.php:117
+msgid "Town, region, group, format…"
+msgstr "Città, regione, gruppo, formato…"
+
+#: focaccia.php:118
+msgid "Area"
+msgstr "Area"
+
+#: focaccia.php:119
+msgid "Region"
+msgstr "Regione"
+
+#: focaccia.php:120
+msgid "Town"
+msgstr "Città"
+
+#: focaccia.php:121
+msgid "Group"
+msgstr "Gruppo"
+
+#: focaccia.php:122
+msgid "Format"
+msgstr "Formato"
+
+#: focaccia.php:123 focaccia.php:143
+msgid "1 meeting"
+msgstr "1 riunione"
+
+#. translators: {n} is a number, keep the braces
+#: focaccia.php:125 focaccia.php:145
+msgid "{n} meetings"
+msgstr "{n} riunioni"
+
+#. translators: {n} is a number, keep the braces
+#: focaccia.php:127
+msgid "and {n} more: keep typing"
+msgstr "e altri {n}: scrivi di più"
+
+#: focaccia.php:128
+msgid "No results"
+msgstr "Nessun risultato"
+
+#. translators: {x} is what was chosen, keep the braces
+#: focaccia.php:130
+msgid "Remove {x}"
+msgstr "Togli {x}"
+
+#: focaccia.php:131
+msgid "Remove all"
+msgstr "Togli tutti"
+
+#: focaccia.php:132
+msgid "Now"
+msgstr "Adesso"
+
+#: focaccia.php:133
+msgid "Week"
+msgstr "Settimana"
+
+#: focaccia.php:134
+msgid "today"
+msgstr "oggi"
+
+#: focaccia.php:135
+msgid "One more meeting with these filters on other days."
+msgstr "Un’altra riunione con questi filtri in altri giorni."
+
+#. translators: {n} is a number, keep the braces
+#: focaccia.php:137
+msgid "{n} more meetings with these filters on other days."
+msgstr "Altre {n} riunioni con questi filtri in altri giorni."
+
+#: focaccia.php:138
+msgid "See the week"
+msgstr "Vedi la settimana"
+
+#: focaccia.php:141
+msgid "Today"
+msgstr "Oggi"
+
+#: focaccia.php:142
+msgid "Tomorrow"
+msgstr "Domani"
+
+#: focaccia.php:146
+msgid "No meetings with these filters."
+msgstr "Nessuna riunione con questi filtri."
+
+#: focaccia.php:147
+msgid "in progress"
+msgstr "in corso"
+
+#: focaccia.php:148
+msgid "Directions"
+msgstr "Indicazioni"
+
+#: focaccia.php:149
+msgid "Join"
+msgstr "Collegati"
+
+#: focaccia.php:150
+msgid "Details"
+msgstr "Dettagli"
+
+#: focaccia.php:151
+msgid "Hybrid"
+msgstr "Ibrida"
+
+#: focaccia.php:153
+msgid "Closed"
+msgstr "Chiusa"
+
+#: focaccia.php:154
+msgid "Open"
+msgstr "Aperta"
+
+#: focaccia.php:155
+msgid "Address"
+msgstr "Indirizzo"
+
+#: focaccia.php:156
+msgid "Location"
+msgstr "Luogo"
+
+#: focaccia.php:157
+msgid "Notes"
+msgstr "Note"
+
+#: focaccia.php:158
+msgid "Link"
+msgstr "Collegamento"
+
+#: focaccia.php:159
+msgid "Contact"
+msgstr "Contatto"
+
+#: focaccia.php:160
+msgid "Service body"
+msgstr "Struttura di servizio"
+
+#: focaccia.php:161
+msgid "Report an update"
+msgstr "Segnala un aggiornamento"
+
+#. translators: {host} is the BMLT server name, keep the braces
+#: focaccia.php:163
+msgid "Data: BMLT server {host}"
+msgstr "Dati: BMLT di {host}"
+
+#: focaccia.php:164
+msgid "Loading meetings…"
+msgstr "Carico le riunioni…"
+
+#: focaccia.php:165
+msgid "The meeting list could not be loaded."
+msgstr "Non riesco a caricare le riunioni."
+
+#: focaccia.php:166
+msgid "Try again"
+msgstr "Riprova"
+
+#: focaccia.php:167
+msgid "No BMLT server set: see Settings → Focaccia."
+msgstr "Manca il server BMLT: vedi Impostazioni → Focaccia."
+
+#: focaccia.php:217
+msgid "The meeting list needs JavaScript."
+msgstr "Per vedere le riunioni serve JavaScript."
+
+#: includes/settings.php:13 includes/settings.php:149
+msgid "Focaccia"
+msgstr "Focaccia"
+
+#: includes/settings.php:20
+msgid "Settings"
+msgstr "Impostazioni"
+
+#: includes/settings.php:32
+msgid "BMLT server"
+msgstr "Server BMLT"
+
+#: includes/settings.php:32
+msgid "Root URL, e.g. https://example.org/main_server"
+msgstr "Indirizzo principale, per esempio https://example.org/main_server"
+
+#: includes/settings.php:33
+msgid "Service bodies"
+msgstr "Strutture di servizio"
+
+#: includes/settings.php:33
+msgid "Default IDs, comma separated. Each shortcode can set its own."
+msgstr "ID predefiniti, separati da virgola. Ogni shortcode può indicare i suoi."
+
+#: includes/settings.php:34
+msgid "Include child service bodies"
+msgstr "Includi le strutture sottostanti"
+
+#: includes/settings.php:35
+msgid "Language of format names"
+msgstr "Lingua dei nomi dei formati"
+
+#: includes/settings.php:35
+msgid "BMLT language code (en, it, es…). Empty: the site language."
+msgstr "Codice di lingua del BMLT (en, it, es…). Vuoto: la lingua del sito."
+
+#: includes/settings.php:36
+msgid "Report form"
+msgstr "Modulo di segnalazione"
+
+#: includes/settings.php:36
+msgid "Page where people report changes to a meeting. Empty: no link."
+msgstr "Pagina in cui si segnalano le modifiche a una riunione. Vuoto: nessun link."
+
+#: includes/settings.php:37
+msgid "Closed meeting formats"
+msgstr "Formati delle riunioni chiuse"
+
+#: includes/settings.php:37 includes/settings.php:38
+msgid "Format keys, comma separated."
+msgstr "Sigle dei formati, separate da virgola."
+
+#: includes/settings.php:38
+msgid "Open meeting formats"
+msgstr "Formati delle riunioni aperte"
+
+#: includes/settings.php:39
+msgid "Formats not shown"
+msgstr "Formati da non mostrare"
+
+#: includes/settings.php:39
+msgid "Keys already said in another way, e.g. the default language or \"virtual\"."
+msgstr "Sigle già dette in altro modo, per esempio la lingua predefinita o “online”."
+
+#: includes/settings.php:40
+msgid "Formats shown first"
+msgstr "Formati da mostrare per primi"
+
+#: includes/settings.php:41
+msgid "County codes"
+msgstr "Sigle delle province"
+
+#: includes/settings.php:41
+msgid "One per line, \"Name = CODE\". The code is shown after the town, e.g. \"Prato (PO)\". Empty: no codes."
+msgstr "Una per riga, “Nome = SIGLA”. La sigla compare dopo il comune, per esempio “Prato (PO)”. Vuoto: nessuna sigla."
+
+#: includes/settings.php:42
+msgid "Towns without code"
+msgstr "Comuni senza sigla"
+
+#: includes/settings.php:42
+msgid "County seats whose name differs from the county, one per line, \"Town = CODE\"."
+msgstr "Capoluoghi con un nome diverso da quello della provincia, uno per riga, “Comune = SIGLA”."
+
+#: includes/settings.php:43
+msgid "Colours"
+msgstr "Colori"
+
+#: includes/settings.php:44
+msgid "Replace Crouton's [bmlt_tabs]"
+msgstr "Sostituisci [bmlt_tabs] di Crouton"
+
+#: includes/settings.php:44
+msgid "Pages with [bmlt_tabs] show this list instead of Crouton, for the attributes Focaccia understands; the others stay with Crouton. Turn it off to go back."
+msgstr "Le pagine con [bmlt_tabs] mostrano questa lista al posto di Crouton, per gli attributi che Focaccia conosce; le altre restano a Crouton. Per tornare indietro basta togliere la spunta."
+
+#: includes/settings.php:129
+msgid "Light"
+msgstr "Chiari"
+
+#: includes/settings.php:131
+msgid "Follow the device (light or dark)"
+msgstr "Come il dispositivo (chiari o scuri)"
+
+#: includes/settings.php:150
+msgid "Shortcode: [focaccia]. Optional attributes: services=\"1,2\" recursive=\"1\" venue_types=\"-2\" query=\"meeting_key=location_province&meeting_key_value=…\" root_server=\"…\" title=\"…\" theme=\"light|auto\"."
+msgstr "Shortcode: [focaccia]. Attributi facoltativi: services=\"1,2\" recursive=\"1\" venue_types=\"-2\" query=\"meeting_key=location_province&meeting_key_value=…\" root_server=\"…\" title=\"…\" theme=\"light|auto\"."
