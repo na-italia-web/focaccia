@@ -31,8 +31,8 @@ msgid "Online"
 msgstr "Online"
 
 #: focaccia.php:117
-msgid "Group, town, format, hybrid…"
-msgstr "Gruppo, città, formato, ibride…"
+msgid "Group, town, format (e.g. hybrid)…"
+msgstr "Gruppo, città, formato (es. ibride)…"
 
 #: focaccia.php:118
 msgid "Area"

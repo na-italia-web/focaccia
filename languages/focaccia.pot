@@ -39,7 +39,7 @@ msgid "Online"
 msgstr ""
 
 #: focaccia.php:117
-msgid "Group, town, format, hybrid…"
+msgid "Group, town, format (e.g. hybrid)…"
 msgstr ""
 
 #: focaccia.php:118
