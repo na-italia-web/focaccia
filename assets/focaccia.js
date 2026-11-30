@@ -80,6 +80,7 @@
 		var n = ++counter;
 		var P = 'focaccia' + n + '-';
 		var server = (cfg.rootServer || '').replace(/\/+$/, '');
+		var HYBRID = '#hybrid';   /* pseudo-format: venue_type 3 */
 		var MEETINGS = [], FORMATS = {}, INDEX = [], suggItems = [], suggActive = -1;
 		var state = { venue: 'all', day: 'now', q: '', picks: [] };
 		var kindTxt = { area: T.kArea, region: T.kRegion, city: T.kCity, group: T.kGroup, fmt: T.kFmt };
@@ -113,7 +114,7 @@
 					start: start, end: start + (dur || 60),
 					isOnline: vt === '2', isHybrid: vt === '3', isInPerson: vt === '1' || vt === '3',
 					hay: norm([m.meeting_name, m.location_municipality, m.location_sub_province, m.location_province, m.location_text, m.location_neighborhood, m.service_body_name]
-						.concat(f.map(function (x) { return FORMATS[x] || ''; })).join(' '))
+						.concat(f.map(function (x) { return FORMATS[x] || ''; })).concat(vt === '3' ? [T.hybrid, T.hybridWords] : []).join(' '))
 				});
 			});
 		}
@@ -129,6 +130,7 @@
 			if (p.k === 'region') return m.location_province === p.v;
 			if (p.k === 'city') return m.location_municipality === p.v;
 			if (p.k === 'group') return m.meeting_name === p.v;
+			if (p.k === 'fmt' && p.v === HYBRID) return m.isHybrid;
 			if (p.k === 'fmt') return m.f.indexOf(p.v) >= 0;
 			return true;
 		}
@@ -161,6 +163,7 @@
 				}
 				add('group', m.meeting_name, m.isOnline ? T.onlineWhere : (m.location_municipality || ''));
 				m.f.forEach(function (f) { if (FORMATS[f] && HIDE.indexOf(f) < 0) add('fmt', f, '', FORMATS[f], norm(FORMATS[f] + ' ' + f)); });
+				if (m.isHybrid) add('fmt', HYBRID, '', T.hybrid, norm(T.hybrid + ' ' + T.hybridWords));
 			});
 			INDEX = Array.from(map.values());
 		}

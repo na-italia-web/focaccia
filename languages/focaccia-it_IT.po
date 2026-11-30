@@ -1,6 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Focaccia 0.1.0\n"
+"Project-Id-Version: Focaccia 0.1.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 12:48+0100\n"
 "Language: it_IT\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -24,13 +26,13 @@ msgstr "Tutte"
 msgid "In person"
 msgstr "In presenza"
 
-#: focaccia.php:116 focaccia.php:152
+#: focaccia.php:116 focaccia.php:154
 msgid "Online"
 msgstr "Online"
 
 #: focaccia.php:117
-msgid "Town, region, group, format…"
-msgstr "Città, regione, gruppo, formato…"
+msgid "Town, region, group, format, hybrid…"
+msgstr "Città, regione, gruppo, formato, ibride…"
 
 #: focaccia.php:118
 msgid "Area"
@@ -136,64 +138,69 @@ msgstr "Dettagli"
 msgid "Hybrid"
 msgstr "Ibrida"
 
+#. translators: words that find hybrid meetings in the search box, space separated.
 #: focaccia.php:153
+msgid "hybrid hybrids"
+msgstr "ibrida ibride ibridi ibrido"
+
+#: focaccia.php:155
 msgid "Closed"
 msgstr "Chiusa"
 
-#: focaccia.php:154
+#: focaccia.php:156
 msgid "Open"
 msgstr "Aperta"
 
-#: focaccia.php:155
+#: focaccia.php:157
 msgid "Address"
 msgstr "Indirizzo"
 
-#: focaccia.php:156
+#: focaccia.php:158
 msgid "Location"
 msgstr "Luogo"
 
-#: focaccia.php:157
+#: focaccia.php:159
 msgid "Notes"
 msgstr "Note"
 
-#: focaccia.php:158
+#: focaccia.php:160
 msgid "Link"
 msgstr "Collegamento"
 
-#: focaccia.php:159
+#: focaccia.php:161
 msgid "Contact"
 msgstr "Contatto"
 
-#: focaccia.php:160
+#: focaccia.php:162
 msgid "Service body"
 msgstr "Struttura di servizio"
 
-#: focaccia.php:161
+#: focaccia.php:163
 msgid "Report an update"
 msgstr "Segnala un aggiornamento"
 
 #. translators: {host} is the BMLT server name, keep the braces
-#: focaccia.php:163
+#: focaccia.php:165
 msgid "Data: BMLT server {host}"
 msgstr "Dati: BMLT di {host}"
 
-#: focaccia.php:164
+#: focaccia.php:166
 msgid "Loading meetings…"
 msgstr "Carico le riunioni…"
 
-#: focaccia.php:165
+#: focaccia.php:167
 msgid "The meeting list could not be loaded."
 msgstr "Non riesco a caricare le riunioni."
 
-#: focaccia.php:166
+#: focaccia.php:168
 msgid "Try again"
 msgstr "Riprova"
 
-#: focaccia.php:167
+#: focaccia.php:169
 msgid "No BMLT server set: see Settings → Focaccia."
 msgstr "Manca il server BMLT: vedi Impostazioni → Focaccia."
 
-#: focaccia.php:217
+#: focaccia.php:219
 msgid "The meeting list needs JavaScript."
 msgstr "Per vedere le riunioni serve JavaScript."
 
@@ -219,7 +226,8 @@ msgstr "Strutture di servizio"
 
 #: includes/settings.php:33
 msgid "Default IDs, comma separated. Each shortcode can set its own."
-msgstr "ID predefiniti, separati da virgola. Ogni shortcode può indicare i suoi."
+msgstr ""
+"ID predefiniti, separati da virgola. Ogni shortcode può indicare i suoi."
 
 #: includes/settings.php:34
 msgid "Include child service bodies"
@@ -239,7 +247,8 @@ msgstr "Modulo di segnalazione"
 
 #: includes/settings.php:36
 msgid "Page where people report changes to a meeting. Empty: no link."
-msgstr "Pagina in cui si segnalano le modifiche a una riunione. Vuoto: nessun link."
+msgstr ""
+"Pagina in cui si segnalano le modifiche a una riunione. Vuoto: nessun link."
 
 #: includes/settings.php:37
 msgid "Closed meeting formats"
@@ -258,8 +267,10 @@ msgid "Formats not shown"
 msgstr "Formati da non mostrare"
 
 #: includes/settings.php:39
-msgid "Keys already said in another way, e.g. the default language or \"virtual\"."
-msgstr "Sigle già dette in altro modo, per esempio la lingua predefinita o “online”."
+msgid ""
+"Keys already said in another way, e.g. the default language or \"virtual\"."
+msgstr ""
+"Sigle già dette in altro modo, per esempio la lingua predefinita o “online”."
 
 #: includes/settings.php:40
 msgid "Formats shown first"
@@ -270,16 +281,24 @@ msgid "County codes"
 msgstr "Sigle delle province"
 
 #: includes/settings.php:41
-msgid "One per line, \"Name = CODE\". The code is shown after the town, e.g. \"Prato (PO)\". Empty: no codes."
-msgstr "Una per riga, “Nome = SIGLA”. La sigla compare dopo il comune, per esempio “Prato (PO)”. Vuoto: nessuna sigla."
+msgid ""
+"One per line, \"Name = CODE\". The code is shown after the town, e.g. "
+"\"Prato (PO)\". Empty: no codes."
+msgstr ""
+"Una per riga, “Nome = SIGLA”. La sigla compare dopo il comune, per esempio "
+"“Prato (PO)”. Vuoto: nessuna sigla."
 
 #: includes/settings.php:42
 msgid "Towns without code"
 msgstr "Comuni senza sigla"
 
 #: includes/settings.php:42
-msgid "County seats whose name differs from the county, one per line, \"Town = CODE\"."
-msgstr "Capoluoghi con un nome diverso da quello della provincia, uno per riga, “Comune = SIGLA”."
+msgid ""
+"County seats whose name differs from the county, one per line, \"Town = "
+"CODE\"."
+msgstr ""
+"Capoluoghi con un nome diverso da quello della provincia, uno per riga, "
+"“Comune = SIGLA”."
 
 #: includes/settings.php:43
 msgid "Colours"
@@ -290,8 +309,13 @@ msgid "Replace Crouton's [bmlt_tabs]"
 msgstr "Sostituisci [bmlt_tabs] di Crouton"
 
 #: includes/settings.php:44
-msgid "Pages with [bmlt_tabs] show this list instead of Crouton, for the attributes Focaccia understands; the others stay with Crouton. Turn it off to go back."
-msgstr "Le pagine con [bmlt_tabs] mostrano questa lista al posto di Crouton, per gli attributi che Focaccia conosce; le altre restano a Crouton. Per tornare indietro basta togliere la spunta."
+msgid ""
+"Pages with [bmlt_tabs] show this list instead of Crouton, for the attributes "
+"Focaccia understands; the others stay with Crouton. Turn it off to go back."
+msgstr ""
+"Le pagine con [bmlt_tabs] mostrano questa lista al posto di Crouton, per gli "
+"attributi che Focaccia conosce; le altre restano a Crouton. Per tornare "
+"indietro basta togliere la spunta."
 
 #: includes/settings.php:129
 msgid "Light"
@@ -302,5 +326,12 @@ msgid "Follow the device (light or dark)"
 msgstr "Come il dispositivo (chiari o scuri)"
 
 #: includes/settings.php:150
-msgid "Shortcode: [focaccia]. Optional attributes: services=\"1,2\" recursive=\"1\" venue_types=\"-2\" query=\"meeting_key=location_province&meeting_key_value=…\" root_server=\"…\" title=\"…\" theme=\"light|auto\"."
-msgstr "Shortcode: [focaccia]. Attributi facoltativi: services=\"1,2\" recursive=\"1\" venue_types=\"-2\" query=\"meeting_key=location_province&meeting_key_value=…\" root_server=\"…\" title=\"…\" theme=\"light|auto\"."
+msgid ""
+"Shortcode: [focaccia]. Optional attributes: services=\"1,2\" recursive=\"1\" "
+"venue_types=\"-2\" query=\"meeting_key=location_province&meeting_key_value=…"
+"\" root_server=\"…\" title=\"…\" theme=\"light|auto\"."
+msgstr ""
+"Shortcode: [focaccia]. Attributi facoltativi: services=\"1,2\" "
+"recursive=\"1\" venue_types=\"-2\" "
+"query=\"meeting_key=location_province&meeting_key_value=…\" root_server=\"…"
+"\" title=\"…\" theme=\"light|auto\"."

@@ -22,7 +22,7 @@ The optional takeover of Crouton's `[bmlt_tabs]` (off by default) handles `servi
 
 ## Status
 
-0.1.0, first version. `prototype/` keeps the single-page prototype it came from (not part of the plugin).
+0.1.1 (0.1.0 was the first version). `prototype/` keeps the single-page prototype it came from (not part of the plugin).
 
 Not there yet: map, distance search, a snapshot used when the server does not answer.
 

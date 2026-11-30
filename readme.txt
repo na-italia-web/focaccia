@@ -4,7 +4,7 @@ Tags: bmlt, meetings, narcotics anonymous, meeting list, twelve step
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ Shortcode: `[focaccia]`. Attributes, all optional:
 3. Put `[focaccia]` on a page.
 
 == Changelog ==
+
+= 0.1.1 =
+* Hybrid meetings can be found from the search box (suggestion "Hybrid").
 
 = 0.1.0 =
 * First version, from the NA Italia prototype.

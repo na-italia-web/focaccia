@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Focaccia 0.1.0\n"
+"Project-Id-Version: Focaccia 0.1.1\n"
 "Report-Msgid-Bugs-To: https://github.com/na-italia-web/focaccia/issues\n"
 "POT-Creation-Date: 2026-11-30 10:57+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -34,12 +34,12 @@ msgstr ""
 msgid "In person"
 msgstr ""
 
-#: focaccia.php:116 focaccia.php:152
+#: focaccia.php:116 focaccia.php:154
 msgid "Online"
 msgstr ""
 
 #: focaccia.php:117
-msgid "Town, region, group, format…"
+msgid "Town, region, group, format, hybrid…"
 msgstr ""
 
 #: focaccia.php:118
@@ -146,64 +146,69 @@ msgstr ""
 msgid "Hybrid"
 msgstr ""
 
+#. translators: words that find hybrid meetings in the search box, space separated.
 #: focaccia.php:153
-msgid "Closed"
-msgstr ""
-
-#: focaccia.php:154
-msgid "Open"
+msgid "hybrid hybrids"
 msgstr ""
 
 #: focaccia.php:155
-msgid "Address"
+msgid "Closed"
 msgstr ""
 
 #: focaccia.php:156
-msgid "Location"
+msgid "Open"
 msgstr ""
 
 #: focaccia.php:157
-msgid "Notes"
+msgid "Address"
 msgstr ""
 
 #: focaccia.php:158
-msgid "Link"
+msgid "Location"
 msgstr ""
 
 #: focaccia.php:159
-msgid "Contact"
+msgid "Notes"
 msgstr ""
 
 #: focaccia.php:160
-msgid "Service body"
+msgid "Link"
 msgstr ""
 
 #: focaccia.php:161
+msgid "Contact"
+msgstr ""
+
+#: focaccia.php:162
+msgid "Service body"
+msgstr ""
+
+#: focaccia.php:163
 msgid "Report an update"
 msgstr ""
 
 #. translators: {host} is the BMLT server name, keep the braces
-#: focaccia.php:163
+#: focaccia.php:165
 msgid "Data: BMLT server {host}"
 msgstr ""
 
-#: focaccia.php:164
+#: focaccia.php:166
 msgid "Loading meetings…"
 msgstr ""
 
-#: focaccia.php:165
+#: focaccia.php:167
 msgid "The meeting list could not be loaded."
 msgstr ""
 
-#: focaccia.php:166
+#: focaccia.php:168
 msgid "Try again"
 msgstr ""
 
-#: focaccia.php:167
+#: focaccia.php:169
 msgid "No BMLT server set: see Settings → Focaccia."
 msgstr ""
 
-#: focaccia.php:217
+#: focaccia.php:219
 msgid "The meeting list needs JavaScript."
 msgstr ""
 

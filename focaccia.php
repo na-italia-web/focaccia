@@ -3,7 +3,7 @@
  * Plugin Name:       Focaccia
  * Plugin URI:        https://github.com/na-italia-web/focaccia
  * Description:       Mobile-first meeting list for BMLT servers: cards, one search box with suggestions, a "Now" view. Shortcode [focaccia].
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            NA Italia – Web subcommittee
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FOCACCIA_VERSION', '0.1.0' );
+define( 'FOCACCIA_VERSION', '0.1.1' );
 define( 'FOCACCIA_FILE', __FILE__ );
 define( 'FOCACCIA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FOCACCIA_URL', plugin_dir_url( __FILE__ ) );
@@ -114,7 +114,7 @@ function focaccia_strings() {
 		'all'           => __( 'All', 'focaccia' ),
 		'inPerson'      => __( 'In person', 'focaccia' ),
 		'online'        => __( 'Online', 'focaccia' ),
-		'search'        => __( 'Town, region, group, format…', 'focaccia' ),
+		'search'        => __( 'Town, region, group, format, hybrid…', 'focaccia' ),
 		'kArea'         => __( 'Area', 'focaccia' ),
 		'kRegion'       => __( 'Region', 'focaccia' ),
 		'kCity'         => __( 'Town', 'focaccia' ),
@@ -149,6 +149,8 @@ function focaccia_strings() {
 		'join'          => __( 'Join', 'focaccia' ),
 		'details'       => __( 'Details', 'focaccia' ),
 		'hybrid'        => __( 'Hybrid', 'focaccia' ),
+		/* translators: words that find hybrid meetings in the search box, space separated. */
+		'hybridWords'   => __( 'hybrid hybrids', 'focaccia' ),
 		'onlineWhere'   => __( 'Online', 'focaccia' ),
 		'closed'        => __( 'Closed', 'focaccia' ),
 		'open'          => __( 'Open', 'focaccia' ),
