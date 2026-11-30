@@ -4,7 +4,7 @@ Tags: bmlt, meetings, narcotics anonymous, meeting list, twelve step
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ Shortcode: `[focaccia]`. Attributes, all optional:
 3. Put `[focaccia]` on a page.
 
 == Changelog ==
+
+= 0.1.2 =
+* Taking over [bmlt_tabs]: more of Crouton's display-only attributes are ignored (grouping_buttons and others), and venue_types and recurse_service_bodies are read, so fewer pages fall back to Crouton.
 
 = 0.1.1 =
 * Hybrid meetings can be found from the search box (suggestion "Hybrid").

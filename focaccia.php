@@ -3,7 +3,7 @@
  * Plugin Name:       Focaccia
  * Plugin URI:        https://github.com/na-italia-web/focaccia
  * Description:       Mobile-first meeting list for BMLT servers: cards, one search box with suggestions, a "Now" view. Shortcode [focaccia].
- * Version:           0.1.1
+ * Version:           0.1.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            NA Italia – Web subcommittee
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FOCACCIA_VERSION', '0.1.1' );
+define( 'FOCACCIA_VERSION', '0.1.2' );
 define( 'FOCACCIA_FILE', __FILE__ );
 define( 'FOCACCIA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FOCACCIA_URL', plugin_dir_url( __FILE__ ) );
@@ -246,7 +246,8 @@ add_shortcode(
 
 /**
  * Optional takeover of Crouton's [bmlt_tabs] (Settings → Focaccia, off by default).
- * Handled: service_body, service_body_parent, recursive, custom_query, root_server,
+ * Handled: service_body, service_body_parent, recursive (or recurse_service_bodies),
+ * custom_query, root_server, venue_types,
  * plus attributes that only change Crouton's look. Anything else goes back to Crouton,
  * and so does every [bmlt_tabs] when the option is off or the plugin is deactivated.
  */
@@ -263,13 +264,16 @@ add_action(
 			'bmlt_tabs',
 			function ( $atts, $content = '', $tag = 'bmlt_tabs' ) use ( $crouton ) {
 				$atts    = is_array( $atts ) ? array_change_key_case( $atts, CASE_LOWER ) : array();
-				$handled = array( 'service_body', 'service_body_parent', 'recursive', 'custom_query', 'root_server' );
+				$handled = array( 'service_body', 'service_body_parent', 'recursive', 'recurse_service_bodies', 'custom_query', 'root_server', 'venue_types' );
 				$ignored = array(
 					'theme', 'time_format', 'show_map', 'language', 'has_tabs', 'header', 'view_by', 'format_list_style',
 					'include_weekday_button', 'include_city_button', 'show_distance', 'filter_tabs', 'sort_keys', 'base_tz',
 					'auto_tz_adjust', 'show_qrcode', 'has_cities', 'has_groups', 'has_areas', 'has_locations', 'has_sub_province',
 					'has_states', 'has_zip_codes', 'has_formats', 'has_languages', 'has_venues', 'has_regions',
 					'has_neighborhoods', 'has_meeting_count', 'has_days', 'has_common_needs', 'report_update_url',
+					'grouping_buttons', 'formattype_grouping_buttons', 'has_favorites', 'has_geolocation', 'include_distance_button',
+					'distance_units', 'dropdown_width', 'default_filter_dropdown', 'filter_visible', 'int_start_day_id', 'custom_css',
+					'google_api_key', 'native_lang',
 				);
 				foreach ( array_keys( $atts ) as $k ) {
 					if ( ! in_array( $k, $handled, true ) && ! in_array( $k, $ignored, true ) ) {
@@ -282,13 +286,19 @@ add_action(
 				} elseif ( ! empty( $atts['service_body_parent'] ) ) {
 					$services = $atts['service_body_parent'];
 				}
-				$recursive = isset( $atts['recursive'] ) ? $atts['recursive'] : ( ! empty( $atts['service_body_parent'] ) ? '1' : '' );
+				if ( isset( $atts['recursive'] ) ) {
+					$recursive = $atts['recursive'];
+				} elseif ( isset( $atts['recurse_service_bodies'] ) ) {
+					$recursive = $atts['recurse_service_bodies'];
+				} else {
+					$recursive = ! empty( $atts['service_body_parent'] ) ? '1' : '';
+				}
 				return focaccia_render(
 					array(
 						'root_server' => isset( $atts['root_server'] ) ? $atts['root_server'] : '',
 						'services'    => $services,
 						'recursive'   => $recursive,
-						'venue_types' => '',
+						'venue_types' => isset( $atts['venue_types'] ) ? $atts['venue_types'] : '',
 						'query'       => isset( $atts['custom_query'] ) ? $atts['custom_query'] : '',
 						'title'       => '',
 						'theme'       => '',
