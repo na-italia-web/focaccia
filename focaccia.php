@@ -114,7 +114,7 @@ function focaccia_strings() {
 		'all'           => __( 'All', 'focaccia' ),
 		'inPerson'      => __( 'In person', 'focaccia' ),
 		'online'        => __( 'Online', 'focaccia' ),
-		'search'        => __( 'Town, region, group, format, hybrid…', 'focaccia' ),
+		'search'        => __( 'Group, town, format, hybrid…', 'focaccia' ),
 		'kArea'         => __( 'Area', 'focaccia' ),
 		'kRegion'       => __( 'Region', 'focaccia' ),
 		'kCity'         => __( 'Town', 'focaccia' ),
