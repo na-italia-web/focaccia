@@ -44,13 +44,24 @@
 
 	var PROV = codeMap(S.provinceCodes);
 	var CAPO = codeMap(S.capitalTowns);
-	var CODES = {};
-	Object.keys(PROV).forEach(function (k) { CODES[PROV[k]] = true; });
+	var CODES = {};   /* CODE → county name as written in the settings */
+	(S.provinceCodes || '').split(/\r?\n/).forEach(function (line) {
+		var i = line.lastIndexOf('=');
+		if (i < 1) return;
+		var n = line.slice(0, i).trim(), c = line.slice(i + 1).trim();
+		if (n && c && !CODES[c]) CODES[c] = n;
+	});
 	function provCode(p) {
 		if (!p) return '';
 		var t = p.trim();
 		if (/^[A-Z]{2,3}$/.test(t) && CODES[t]) return t;   // already a code
 		return PROV[key(t)] || '';
+	}
+	/* County name, whether the server holds the name or the code. */
+	function provName(p) {
+		if (!p) return '';
+		var t = p.trim();
+		return (/^[A-Z]{2,3}$/.test(t) && CODES[t]) ? CODES[t] : t;
 	}
 	/* County code after the town, except in the county's own capital(s). */
 	function provLabel(m) {
@@ -113,7 +124,7 @@
 					wd: Number(m.weekday_tinyint),
 					start: start, end: start + (dur || 60),
 					isOnline: vt === '2', isHybrid: vt === '3', isInPerson: vt === '1' || vt === '3',
-					hay: norm([m.meeting_name, m.location_municipality, m.location_sub_province, m.location_province, m.location_text, m.location_neighborhood, m.service_body_name]
+					hay: norm([m.meeting_name, m.location_municipality, m.location_sub_province, provName(m.location_sub_province), m.location_province, m.location_text, m.location_neighborhood, m.service_body_name]
 						.concat(f.map(function (x) { return FORMATS[x] || ''; })).concat(vt === '3' ? [T.hybrid, T.hybridWords] : []).join(' '))
 				});
 			});
@@ -159,7 +170,8 @@
 				add('area', m.service_body_name, '');
 				if (!m.isOnline) {
 					add('region', m.location_province, '');
-					add('city', m.location_municipality, m.location_sub_province && m.location_sub_province !== m.location_municipality ? m.location_sub_province : (m.location_province || ''));
+					var pn = provName(m.location_sub_province);
+					add('city', m.location_municipality, pn && key(pn) !== key(m.location_municipality) ? pn : (m.location_province || ''));
 				}
 				add('group', m.meeting_name, m.isOnline ? T.onlineWhere : (m.location_municipality || ''));
 				m.f.forEach(function (f) { if (FORMATS[f] && HIDE.indexOf(f) < 0) add('fmt', f, '', FORMATS[f], norm(FORMATS[f] + ' ' + f)); });
@@ -309,8 +321,8 @@
 				rows.push('<li' + (cls ? ' class="' + cls + '"' : '') + '><span class="f-ico i-' + ico + '" aria-hidden="true"></span><span><span class="f-sr">' + esc(label) + ': </span>' + html + '</span></li>');
 			}
 			if (m.isInPerson) {
-				var addr = [m.location_street, [m.location_postal_code_1, m.location_municipality].filter(Boolean).join(' '),
-					m.location_sub_province && m.location_sub_province !== m.location_municipality ? '(' + (provCode(m.location_sub_province) || m.location_sub_province) + ')' : ''].filter(Boolean).join(', ');
+				var county = m.location_sub_province && key(provName(m.location_sub_province)) !== key(m.location_municipality) ? '(' + (provCode(m.location_sub_province) || m.location_sub_province) + ')' : '';
+				var addr = [m.location_street, [m.location_postal_code_1, m.location_municipality, county].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 				if (addr) row('pin', T.dAddress, esc(addr));
 				if (m.location_text) row('home', T.dPlace, esc(m.location_text));
 				if (m.location_info) row('info', T.dNotes, esc(m.location_info));
