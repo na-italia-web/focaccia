@@ -277,7 +277,7 @@
 		function card(m, nowMin) {
 			var live = (nowMin != null && m.start <= nowMin && m.end > nowMin) ? '<span class="f-tag live">' + esc(T.live) + '</span>' : '';
 			var tags = [];
-			if (m.isHybrid) tags.push('<span class="f-tag onl">' + esc(T.hybrid) + '</span>');
+			if (m.isHybrid) tags.push('<span class="f-tag hyb">' + esc(T.hybrid) + '</span>');
 			var c = m.f.filter(function (x) { return CLOSED.indexOf(x) >= 0; })[0];
 			var o = m.f.filter(function (x) { return OPEN.indexOf(x) >= 0; })[0];
 			if (c) tags.push('<span class="f-tag closed">' + esc(FORMATS[c] || T.closed) + '</span>');
